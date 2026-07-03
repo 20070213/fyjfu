@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html>
+	<head>
+		<meta name="viewport" content="width=device-width, initial-scale=1.0">
+		<meta charset="utf-8" />
+		<title>精选作品</title>
+		<!-- 引入活泼手写字体：站酷快乐体 + 马善政楷体 -->
+		<link href="https://fonts.googleapis.com/css2?family=ZCOOL+KuaiLe&family=Ma+Shan+Zheng&display=swap" rel="stylesheet">
+		<style type="text/css">
+			 *{
+			     margin: 0;
+			     padding: 0;
+			     box-sizing: border-box;
+			 }
+			 body{
+			     background-image: url("img/b6f2369b2de61df7aa61919faa5c7295.jpg");
+			     background-repeat: no-repeat;
+			     background-size: cover;
+			     background-attachment: fixed;
+			     margin: 0;
+			     padding: 0;
+			     font-family: "ZCOOL KuaiLe", "Ma Shan Zheng", "微软雅黑", sans-serif;
+			     overflow-x: hidden;
+			     min-height: 100vh;
+			     color: #333;
+			 }
+
+			 /* ========== 1. 背景花卉装饰层 ========== */
+			 .flower-layer {
+			     position: fixed;
+			     top: 0;
+			     left: 0;
+			     width: 100%;
+			     height: 100%;
+			     pointer-events: none;
+			     z-index: 0;
+			     overflow: hidden;
+			 }
+			 .flower {
+			     position: absolute;
+			     font-size: 3rem;
+			     opacity: 0.4;
+			     will-change: transform;
+			     transition: transform 0.1s linear;
+			     filter: drop-shadow(0 2px 4px rgba(0,0,0,0.08));
+			 }
+			 @keyframes floatA {
+			     0%, 100% { transform: translate(0, 0) rotate(0deg); }
+			     25%  { transform: translate(8px, -12px) rotate(3deg); }
+			     50%  { transform: translate(-5px, -20px) rotate(-2deg); }
+			     75%  { transform: translate(10px, -8px) rotate(4deg); }
+			 }
+			 @keyframes floatB {
+			     0%, 100% { transform: translate(0, 0) rotate(0deg); }
+			     25%  { transform: translate(-10px, -8px) rotate(-3deg); }
+			     50%  { transform: translate(6px, -18px) rotate(2deg); }
+			     75%  { transform: translate(-8px, -6px) rotate(-4deg); }
+			 }
+			 @keyframes floatC {
+			     0%, 100% { transform: translate(0, 0) rotate(0deg); }
+			     33%  { transform: translate(12px, -15px) rotate(5deg); }
+			     66%  { transform: translate(-7px, -10px) rotate(-3deg); }
+			 }
+			 .flower:nth-child(odd)  { animation: floatA 12s ease-in-out infinite; }
+			 .flower:nth-child(even) { animation: floatB 15s ease-in-out infinite; }
+			 .flower:nth-child(3n)   { animation: floatC 18s ease-in-out infinite; }
+
+			 /* ========== 2. 导航动态：粉色圆角边框 ========== */
+			 header{
+			     width: 900px;
+			     height: 110px;
+			     margin: 0 auto;
+			     text-align: center;
+			     line-height: 110px;
+			     font-size: 34px;
+			     font-weight: bold;
+			 }
+			 nav{
+			     width: 900px;
+			     height: 70px;
+			     margin: 10px auto;
+			     background-color: rgba(255, 255, 255, 0.35);
+			     border-radius: 12px;
+			 }
+			 nav ul {
+			     list-style: none;
+			     margin: 0;
+			     padding: 0;
+			     display: flex;
+			     justify-content: center;
+			     height: 100%;
+			     align-items: center;
+			 }
+			 nav li{
+			     margin: 0 25px;
+			 }
+			 nav li a{
+			     text-decoration: none;
+			     font-size: 19px;
+			     color: #333;
+			     font-weight: 500;
+			     padding: 9px 20px;
+			     position: relative;
+			     transition: all 0.35s ease;
+			     cursor: pointer;
+			     border: 2px solid transparent;
+			     border-radius: 20px;
+			 }
+			 nav li a:hover {
+			     transform: scale(1.08);
+			     border-color: rgba(255, 182, 193, 0.6);
+			     background-color: rgba(255, 255, 255, 0.25);
+			     box-shadow: 0 4px 15px rgba(255, 182, 193, 0.2);
+			 }
+
+			 /* ========== 3. 主容器 ========== */
+			 .work-box{
+			     width: 900px;
+			     margin: 25px auto;
+			     background-color: rgba(255,255,255,0.25);
+			     border-radius: 12px;
+			     padding: 30px;
+			 }
+			 .title{
+			     text-align: center;
+			     font-size: 26px;
+			     font-weight: bold;
+			     margin-bottom: 35px;
+			     color: #222;
+			 }
+
+			 /* 二列式作品布局 */
+			 .work-container{
+			     display: flex;
+			     justify-content: space-between;
+			     gap: 30px;
+			 }
+			 .work-left, .work-right{
+			     width: 48%;
+			 }
+
+			 /* 作品卡片：hover 上浮 + 柔阴影（无旋转） */
+			 .work-item{
+			     background: rgba(255,255,255,0.6);
+			     border-radius: 12px;
+			     padding: 15px;
+			     margin-bottom: 25px;
+			     box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+			     transition: transform 0.5s cubic-bezier(.25,.8,.25,1),
+			                 box-shadow 0.5s cubic-bezier(.25,.8,.25,1);
+			 }
+			 .work-item:hover {
+			     transform: translateY(-8px);
+			     box-shadow: 0 16px 40px rgba(0,0,0,0.15),
+			                 0 6px 16px rgba(0,0,0,0.08);
+			 }
+			 .work-item img{
+			     width: 100%;
+			     height: auto;
+			     border-radius: 8px;
+			     margin-bottom: 12px;
+			     cursor: pointer;
+			     transition: box-shadow 0.3s ease;
+			 }
+			 .work-item img:hover {
+			     box-shadow: 0 4px 12px rgba(0,0,0,0.12);
+			 }
+			 .work-item h4{
+			     font-size: 18px;
+			     margin-bottom: 8px;
+			 }
+			 .work-item p{
+			     font-size: 15px;
+			     line-height: 1.8;
+			     color: #555;
+			 }
+
+			 /* 点击放大遮罩层 */
+			 .lightbox {
+			     position: fixed;
+			     top: 0;
+			     left: 0;
+			     width: 100%;
+			     height: 100%;
+			     background: rgba(0,0,0,0.85);
+			     display: none;
+			     justify-content: center;
+			     align-items: center;
+			     z-index: 10000;
+			     cursor: pointer;
+			 }
+			 .lightbox img {
+			     max-width: 85%;
+			     max-height: 85vh;
+			     border-radius: 12px;
+			     box-shadow: 0 8px 30px rgba(0,0,0,0.4);
+			 }
+
+			 /* 返回首页 */
+			 .back-home{
+			     text-align: center;
+			     margin-top: 30px;
+			 }
+			 .back-home a{
+			     color: #ff6699;
+			     text-decoration: none;
+			     font-size: 17px;
+			     padding: 8px 20px;
+			     border: 2px solid transparent;
+			     border-radius: 20px;
+			     transition: all 0.35s ease;
+			 }
+			 .back-home a:hover{
+			     border-color: rgba(255, 182, 193, 0.6);
+			     background-color: rgba(255, 255, 255, 0.25);
+			     box-shadow: 0 4px 15px rgba(255, 182, 193, 0.2);
+			 }
+
+			 /* ========== 4. 入场动画 ========== */
+			 @keyframes slideUp {
+			     from { opacity: 0; transform: translateY(30px); }
+			     to   { opacity: 1; transform: translateY(0); }
+			 }
+			 .anim-enter {
+			     opacity: 0;
+			     animation: slideUp 0.8s cubic-bezier(.22,1,.36,1) forwards;
+			 }
+			 header.anim-enter  { animation-delay: 0.1s; }
+			 nav.anim-enter     { animation-delay: 0.3s; }
+			 .work-box.anim-enter { animation-delay: 0.55s; }
+			 .work-item.anim-enter { animation-delay: 0.7s; }
+			 .back-home.anim-enter { animation-delay: 1.1s; }
+
+			 /* ========== 5. 花瓣飘落 ========== */
+			 .petal-container {
+			     position: fixed;
+			     top: 0; left: 0;
+			     width: 100%; height: 100%;
+			     pointer-events: none;
+			     z-index: 9999;
+			     overflow: hidden;
+			 }
+			 .petal {
+			     position: absolute;
+			     font-size: 1.2rem;
+			     pointer-events: none;
+			     will-change: transform, opacity;
+			 }
+			 @keyframes petalFall {
+			     0%   { opacity: 1;   transform: translate(0, 0) rotate(0deg) scale(1); }
+			     25%  { opacity: 0.9;  transform: translate(var(--drift1), 25vh) rotate(90deg) scale(0.95); }
+			     50%  { opacity: 0.7;  transform: translate(var(--drift2), 50vh) rotate(180deg) scale(0.85); }
+			     75%  { opacity: 0.4;  transform: translate(var(--drift3), 75vh) rotate(270deg) scale(0.7); }
+			     100% { opacity: 0;   transform: translate(var(--drift4), 100vh) rotate(360deg) scale(0.5); }
+			 }
+
+			 /* ========== 响应式 ========== */
+			 @media screen and (max-width:768px) {
+			     header, nav, .work-box {
+			         width: 95%;
+			     }
+			     .work-container {
+			         flex-direction: column;
+			     }
+			     .work-left, .work-right {
+			         width: 100%;
+			     }
+			 }
+		</style>
+	</head>
+	<body>
+
+	<!-- 花卉装饰层 -->
+	<div class="flower-layer" id="flowerLayer">
+		<span class="flower" style="top:8%;  left:5%;">🌸</span>
+		<span class="flower" style="top:22%; left:88%;">🌺</span>
+		<span class="flower" style="top:45%; left:3%;">🌷</span>
+		<span class="flower" style="top:60%; left:92%;">🌼</span>
+		<span class="flower" style="top:78%; left:10%;">🪻</span>
+		<span class="flower" style="top:15%; left:50%;">💮</span>
+		<span class="flower" style="top:35%; left:75%;">🌸</span>
+		<span class="flower" style="top:70%; left:60%;">🌺</span>
+		<span class="flower" style="top:90%; left:30%;">🌷</span>
+		<span class="flower" style="top:50%; left:40%;">🌼</span>
+		<span class="flower" style="top:5%;  left:72%;">🪻</span>
+		<span class="flower" style="top:85%; left:85%;">💮</span>
+	</div>
+
+	<!-- 花瓣飘落容器 -->
+	<div class="petal-container" id="petalContainer"></div>
+
+	<!-- 主内容 -->
+	<div style="position:relative; z-index:1;">
+
+		<header class="anim-enter">
+		     <h1>精选作品</h1>
+		 </header>
+
+		 <nav class="anim-enter">
+		     <ul>
+		         <li><a href="首页.html">首页</a></li>
+		         <li><a href="关于我.html">关于我</a></li>
+		         <li><a href="精选作品.html">精选作品</a></li>
+		         <li><a href="思考笔记.html">思考笔记</a></li>
+		         <li><a href="联系我.html">联系我</a></li>
+		     </ul>
+		 </nav>
+
+		 <div class="work-box anim-enter">
+		     <h2 class="title">个人精选设计作品</h2>
+		     <div class="work-container">
+		         <!-- 左列作品 -->
+		         <div class="work-left">
+		             <div class="work-item anim-enter">
+		                 <img src="img/0727838d67dd3a00044c25f1911f8ae4.jpg" alt="设计作品"/>
+		                 <h4>主题海报设计</h4>
+		                 <p>运用色彩搭配与版式排版，完成节日主题创意海报，风格清新简约。</p>
+		             </div>
+		             <div class="work-item anim-enter">
+		                 <img src="img/0727838d67dd3a00044c25f1911f8ae4.jpg" alt="设计作品"/>
+		                 <h4>手绘插画创作</h4>
+		                 <p>原创人物小插画，线条简洁柔和，贴合日常治愈设计风格。</p>
+		             </div>
+		         </div>
+		         <!-- 右列作品 -->
+		         <div class="work-right">
+		             <div class="work-item anim-enter">
+		                 <img src="img/0727838d67dd3a00044c25f1911f8ae4.jpg" alt="设计作品"/>
+		                 <h4>LOGO创意设计</h4>
+		                 <p>结合图形与文字组合，设计简约标识图案，造型协调辨识度高。</p>
+		             </div>
+		             <div class="work-item anim-enter">
+		                 <img src="img/0727838d67dd3a00044c25f1911f8ae4.jpg" alt="设计作品"/>
+		                 <h4>版式排版设计</h4>
+		                 <p>遵循平面构成原理，完成图文排版作业，层次分明视觉舒适。</p>
+		             </div>
+		         </div>
+		     </div>
+		     <div class="back-home anim-enter">
+		         <a href="首页.html">← 返回首页</a>
+		     </div>
+		 </div>
+
+	</div>
+
+	<!-- 点击放大遮罩层 -->
+	<div class="lightbox" id="lightbox">
+	    <img id="bigImg" src="" alt="大图">
+	</div>
+
+	<!-- 滚动视差 + 花瓣飘落 + 声效 + 点击放大 -->
+	<script>
+	 (function () {
+	     /* ===== 0. 撒花声效 ===== */
+	     var audioCtx = null;
+	     function getAudioCtx() {
+	         if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+	         return audioCtx;
+	     }
+	     function playConfettiSound() {
+	         try {
+	             var ctx = getAudioCtx();
+	             var notes = [800, 1000, 1200, 1400, 1600, 1800];
+	             for (var i = 0; i < notes.length; i++) {
+	                 (function(freq, delay) {
+	                     var osc = ctx.createOscillator();
+	                     var gain = ctx.createGain();
+	                     osc.type = 'sine';
+	                     osc.frequency.value = freq;
+	                     gain.gain.setValueAtTime(0.08, ctx.currentTime + delay);
+	                     gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + delay + 0.15);
+	                     osc.connect(gain);
+	                     gain.connect(ctx.destination);
+	                     osc.start(ctx.currentTime + delay);
+	                     osc.stop(ctx.currentTime + delay + 0.15);
+	                 })(notes[i], i * 0.04 + Math.random() * 0.03);
+	             }
+	         } catch(e) {}
+	     }
+
+	     /* ===== 1. 滚动视差 ===== */
+	     var flowers = document.querySelectorAll('.flower');
+	     var ticking = false;
+	     function onScroll() {
+	         var scrollY = window.pageYOffset || document.documentElement.scrollTop;
+	         for (var i = 0; i < flowers.length; i++) {
+	             var speed = 0.03 + (i % 3) * 0.015;
+	             var x = Math.sin(scrollY * 0.002 + i) * 6;
+	             var y = -scrollY * speed;
+	             flowers[i].style.transform = 'translate(' + x + 'px,' + y + 'px)';
+	         }
+	     }
+	     window.addEventListener('scroll', function () {
+	         if (!ticking) {
+	             requestAnimationFrame(function () { onScroll(); ticking = false; });
+	             ticking = true;
+	         }
+	     });
+
+	     /* ===== 2. 花瓣飘落 ===== */
+	     var petalContainer = document.getElementById('petalContainer');
+	     var petalEmojis = ['🌸', '🌺', '🌷', '🌼', '🪻', '💮', '🍃', '🌿'];
+	     function createPetal(x, y) {
+	         var petal = document.createElement('span');
+	         petal.className = 'petal';
+	         petal.textContent = petalEmojis[Math.floor(Math.random() * petalEmojis.length)];
+	         var size = 0.8 + Math.random() * 1.2;
+	         petal.style.fontSize = size + 'rem';
+	         petal.style.left = (x + (Math.random() - 0.5) * 60) + 'px';
+	         petal.style.top  = (y + (Math.random() - 0.5) * 40) + 'px';
+	         petal.style.setProperty('--drift1', (Math.random() - 0.5) * 120 + 'px');
+	         petal.style.setProperty('--drift2', (Math.random() - 0.5) * 200 + 'px');
+	         petal.style.setProperty('--drift3', (Math.random() - 0.5) * 280 + 'px');
+	         petal.style.setProperty('--drift4', (Math.random() - 0.5) * 360 + 'px');
+	         var duration = 2.5 + Math.random() * 2;
+	         petal.style.animation = 'petalFall ' + duration + 's ease-in forwards';
+	         petalContainer.appendChild(petal);
+	         setTimeout(function () { if (petal.parentNode) petal.parentNode.removeChild(petal); }, duration * 1000);
+	     }
+	     function burstPetals(x, y, count) {
+	         var n = count || (12 + Math.floor(Math.random() * 8));
+	         for (var i = 0; i < n; i++) {
+	             setTimeout(function (px, py) {
+	                 return function () { createPetal(px, py); };
+	             }(x, y), i * 40);
+	         }
+	     }
+
+	     /* ===== 3. 导航点击：撒花 + 声效 ===== */
+	     var navLinks = document.querySelectorAll('nav li a');
+	     for (var j = 0; j < navLinks.length; j++) {
+	         navLinks[j].addEventListener('click', function () {
+	             var rect = this.getBoundingClientRect();
+	             burstPetals(rect.left + rect.width / 2, rect.top + rect.height / 2, 18);
+	             playConfettiSound();
+	         });
+	     }
+
+	     /* ===== 4. 页面任意位置点击也触发花瓣 + 声效 ===== */
+	     document.addEventListener('click', function (e) {
+	         var target = e.target;
+	         var isNav = false;
+	         while (target) {
+	             if (target.tagName && target.tagName.toLowerCase() === 'nav') { isNav = true; break; }
+	             target = target.parentNode;
+	         }
+	         if (isNav) return;
+	         burstPetals(e.clientX, e.clientY, 10);
+	         playConfettiSound();
+	     });
+
+	     /* ===== 5. 点击图片放大 ===== */
+	     var imgList = document.querySelectorAll('.work-item img');
+	     var lightbox = document.getElementById('lightbox');
+	     var bigImg = document.getElementById('bigImg');
+	     for (var k = 0; k < imgList.length; k++) {
+	         imgList[k].addEventListener('click', function () {
+	             bigImg.src = this.src;
+	             lightbox.style.display = 'flex';
+	         });
+	     }
+	     lightbox.addEventListener('click', function () {
+	         lightbox.style.display = 'none';
+	     });
+	 })();
+	 </script>
+
+    </body>
+</html>
